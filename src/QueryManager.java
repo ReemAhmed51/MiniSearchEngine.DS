@@ -40,9 +40,7 @@ public class QueryManager {
     public int pendingCount() {
         return queryQueue.size();
     }
-Error saving queries to file: " + e.getMessage());
-            return false;
-        }
+
     // Save queries to a text file at the end of processing
     public boolean saveQueriesToFile(String filePath, List<String> queries) {
         if (filePath == null || filePath.trim().isEmpty() || queries == null) {
@@ -56,6 +54,8 @@ Error saving queries to file: " + e.getMessage());
             }
             return true;
         } catch (IOException e) {
-            System.out.println("
+            System.out.println("Error saving queries to file: " + e.getMessage());
+            return false;
+        }
     }
 }
