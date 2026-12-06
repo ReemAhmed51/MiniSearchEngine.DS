@@ -4,7 +4,7 @@ import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
-        // 1. Load books & build index (same as teammate's setup)
+        // 1. Load books and build the search index
         String path = "data/clean_books.txt";
         ArrayList<Book> books = BookLoader.loadBooks(path);
         if (books.isEmpty()) {
@@ -15,7 +15,7 @@ public class Main {
         System.out.println("Loaded books count: " + books.size());
         SearchIndex index = new SearchIndex(books);
 
-        // 2. Initialize QueryManager, SearchHistory, and Scanner
+        // 2. Initialize QueryManager, SearchHistory, and Scanner for user input
         QueryManager queryManager = new QueryManager();
         SearchHistory history = new SearchHistory();
         List<String> processedQueries = new ArrayList<>();
@@ -36,6 +36,7 @@ public class Main {
 
             switch (choice) {
                 case "1":
+                    // Enqueue a new search query
                     System.out.print("Enter search query: ");
                     String queryToAdd = scanner.nextLine();
                     queryManager.enqueueQuery(queryToAdd);
@@ -43,13 +44,14 @@ public class Main {
                     break;
 
                 case "2":
+                    // Process the next query from the queue and perform Top-5 search
                     if (!queryManager.hasPendingQueries()) {
                         System.out.println("Queue is empty.");
                         break;
                     }
 
                     String currentQuery = queryManager.dequeueQuery();
-                    history.addQuery(currentQuery); // <-- تم تعديلها هنا بنجاح لتتوافق مع SearchHistory
+                    history.addQuery(currentQuery);
                     processedQueries.add(currentQuery);
 
                     System.out.println("\n=== Search for: \"" + currentQuery + "\" ===");
@@ -63,7 +65,7 @@ public class Main {
                             System.out.println((i + 1) + ". [" + b.getId() + "] " + b.getTitle());
                         }
 
-                        // Optional: pick a book from Top-5 to view details
+                        // Optional: Allow the user to pick a book from Top-5 to view details
                         System.out.print("Enter book number (1-" + top5.size() + ") for details, or 0 to skip: ");
                         String pickInput = scanner.nextLine().trim();
                         try {
@@ -81,20 +83,24 @@ public class Main {
                     break;
 
                 case "3":
+                    // Navigate backward in history (Undo)
                     String backQuery = history.undo();
                     System.out.println(backQuery != null ? "Back to: " + backQuery : "No previous query.");
                     break;
 
                 case "4":
+                    // Navigate forward in history
                     String forwardQuery = history.forward();
                     System.out.println(forwardQuery != null ? "Forward to: " + forwardQuery : "No next query.");
                     break;
 
                 case "5":
+                    // Display all recorded search history
                     System.out.println("Search History: " + history.getAllQueries());
                     break;
 
                 case "6":
+                    // Save processed queries to file and terminate the program
                     boolean saved = queryManager.saveQueriesToFile("queries_history.txt", processedQueries);
                     System.out.println(saved ? "Saved queries to queries_history.txt" : "Failed to save queries.");
                     running = false;
