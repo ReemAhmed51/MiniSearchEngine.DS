@@ -49,7 +49,7 @@ public class Main {
                     }
 
                     String currentQuery = queryManager.dequeueQuery();
-                    history.recordSearch(currentQuery);
+                    history.addQuery(currentQuery); // <-- تم تعديلها هنا بنجاح لتتوافق مع SearchHistory
                     processedQueries.add(currentQuery);
 
                     System.out.println("\n=== Search for: \"" + currentQuery + "\" ===");
