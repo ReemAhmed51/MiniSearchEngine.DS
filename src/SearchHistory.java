@@ -1,4 +1,4 @@
-import java.util.ArrayList;
+import java.util.LinkedList;
 import java.util.List;
 import java.util.Stack;
 
@@ -66,6 +66,6 @@ public class SearchHistory {
 
     // Return all current queries in history
     public List<String> getAllQueries() {
-        return new ArrayList<>(backStack);
+        return new LinkedList<>(backStack);
     }
 }
